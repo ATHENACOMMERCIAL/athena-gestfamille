@@ -1,0 +1,238 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athena_GestFamille</title>
+<style>
+:root{--bg:#081122;--card:#132546;--card2:#192F57;--b:rgba(212,175,55,.3);--g:#D4AF37;--t:#F8FAFC;--m:#9FB0CC;--ok:#22C55E;--w:#F59E0B;--d:#EF4444}
+body.light{--bg:#F3F5F9;--card:#FFF;--card2:#F8FAFC;--b:rgba(11,22,44,.15);--g:#A67C00;--t:#0B162C;--m:#52627C}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:76px}
+header{background:#0B162C;color:#F8FAFC;padding:12px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
+main{max-width:860px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;font-size:15px;color:var(--g);display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card2);border:1px solid var(--b);border-radius:10px;padding:10px}
+.lbl{font-size:11px;color:var(--m)}.val{font-size:16px;font-weight:700;margin-top:3px}
+.gold{color:var(--g)}.ok{color:var(--ok)}.warn{color:var(--w)}.danger{color:var(--d)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b);font-size:13px;gap:8px}
+.row:last-child{border-bottom:none}
+input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--b);background:var(--card2);color:var(--t);margin-top:4px}
+button.btn{background:var(--g);color:#0B162C;border:none;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer;margin-top:8px}
+button.out{background:transparent;color:var(--g);border:1px solid var(--g);border-radius:9px;padding:8px 11px;font-weight:600;cursor:pointer;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0B162C;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{background:none;border:none;color:#9FB0CC;padding:11px 4px;font-size:12px;font-weight:600;cursor:pointer}
+nav button.active{color:#D4AF37}.tab{display:none}.tab.active{display:block}
+.alert{padding:10px;border-radius:10px;background:rgba(212,175,55,.12);border-left:4px solid var(--g);font-size:12.5px;margin-bottom:10px}
+.small{font-size:11.5px;color:var(--m)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;border-bottom:1px solid var(--b);text-align:left}th{color:var(--g)}
+</style>
+</head>
+<body>
+<header>
+  <div><strong style="color:#D4AF37">Athena_GestFamille</strong><div class="small" style="color:#CBD5E1">Maîtriser aujourd’hui, sécuriser demain • FCFA (XOF)</div></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <select id="msel" onchange="S.m=this.value;save();render()" style="width:auto;margin:0;padding:5px"></select>
+    <button class="out" style="margin:0" onclick="S.light=!S.light;save();render()">🌓</button>
+  </div>
+</header>
+<main>
+  <section id="t-acc" class="tab active">
+    <div id="alerts"></div>
+    <div class="card">
+      <h2><span>Synthèse du mois (<span id="lbl-m"></span>)</span><span id="sc-badge" class="small">Budget Initial</span></h2>
+      <div class="g2">
+        <div class="kpi"><div class="lbl">Revenus nets encaissés</div><div class="val ok" id="k-inc">0 F</div></div>
+        <div class="kpi"><div class="lbl">Dépenses réelles + frais</div><div class="val" id="k-exp">0 F</div><div class="small" id="k-fee">Frais : 0 F</div></div>
+        <div class="kpi"><div class="lbl">Épargne versée ce mois</div><div class="val gold" id="k-sav">0 F</div><div class="small">Cible : 302 800 F</div></div>
+        <div class="kpi"><div class="lbl">Ratio Charges / Revenus</div><div class="val" id="k-rat">Non calculable</div></div>
+      </div>
+      <div class="g3" style="margin-top:8px">
+        <div class="kpi"><div class="lbl">Budget consommation</div><div class="val" id="k-bc">682 900 F</div></div>
+        <div class="kpi"><div class="lbl">Reste consommation</div><div class="val" id="k-rc">682 900 F</div></div>
+        <div class="kpi"><div class="lbl">Plafond quotidien</div><div class="val gold" id="k-pj">0 F/j</div></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="out" onclick="S.pilot=!S.pilot;save();render()" id="b-pil">Activer scénario pilote (617 900 F)</button>
+        <button class="out" onclick="S.prov=!S.prov;save();render()" id="b-prv">Provisions 150 000 F : OFF</button>
+      </div>
+    </div>
+    <div class="card"><h2><span>Épargne exacte par compte ouvert</span><span class="gold" id="tot-sav">0 F</span></h2><div id="acc-dash"></div></div>
+    <div class="card"><h2><span>Dépenses et épargne par mois</span><span class="small">Clôture : dernier jour du mois</span></h2><table><thead><tr><th>Mois</th><th>Dépensé</th><th>Épargné</th><th>Archive</th></tr></thead><tbody id="hist-tb"></tbody></table></div>
+  </section>
+
+  <section id="t-bud" class="tab">
+    <div class="card">
+      <h2><span>Saisir une dépense</span></h2>
+      <div class="g2">
+        <div><label class="small">Date</label><input type="date" id="e-d"></div>
+        <div><label class="small">Poste (20 lignes)</label><select id="e-c"></select></div>
+        <div><label class="small">Montant (FCFA)</label><input type="number" id="e-a" placeholder="5000"></div>
+        <div><label class="small">Frais Wave / OM / Banque</label><input type="number" id="e-f" value="0"></div>
+        <div><label class="small">Compte</label><select id="e-acc"></select></div>
+        <div><label class="small">Note / Bénéficiaire</label><input type="text" id="e-n" placeholder="Ex: Marché"></div>
+      </div>
+      <button class="btn" onclick="addExp()">Enregistrer la dépense</button>
+    </div>
+    <div class="card"><h2><span>Les 20 postes du budget</span><span class="gold" id="bud-tot">985 700 F/mois</span></h2><div id="bud-list"></div></div>
+    <div class="card"><h2><span>Dépenses du mois</span></h2><div id="exp-list"></div></div>
+  </section>
+
+  <section id="t-epa" class="tab">
+    <div class="card">
+      <h2><span>Encaisser un revenu personnel net</span></h2>
+      <div class="g2">
+        <div><label class="small">Date</label><input type="date" id="i-d"></div>
+        <div><label class="small">Source</label><select id="i-s"><option>Rémunération dirigeant</option><option>Salaire</option><option>Dividendes</option><option>Loyers</option><option>Autre</option></select></div>
+        <div><label class="small">Montant net (FCFA)</label><input type="number" id="i-a" placeholder="1300000"></div>
+        <div><label class="small">Compte crédité</label><select id="i-acc"></select></div>
+      </div>
+      <button class="btn" onclick="addInc()">Enregistrer le revenu</button>
+    </div>
+    <div class="card">
+      <h2><span>Versement épargne ou transfert interne</span></h2>
+      <div class="g2">
+        <div><label class="small">De</label><select id="tr-1"></select></div>
+        <div><label class="small">Vers</label><select id="tr-2"></select></div>
+        <div><label class="small">Montant (FCFA)</label><input type="number" id="tr-a"></div>
+        <div><label class="small">Frais Wave / OM</label><input type="number" id="tr-f" value="0"></div>
+      </div>
+      <label class="small">Objectif</label>
+      <select id="tr-g"><option value="">Simple transfert interne</option><option value="urg">Fonds urgences (75 000 F)</option><option value="edu">Éducation enfants (90 000 F)</option><option value="fcp">FCP enfants (46 800 F)</option><option value="biz">Épargne business - risqué (91 000 F)</option></select>
+      <button class="btn" onclick="addTr()">Valider</button>
+    </div>
+    <div class="card"><h2><span>Soldes initiaux des comptes</span></h2><div id="acc-edit"></div></div>
+  </section>
+
+  <section id="t-age" class="tab">
+    <div class="card">
+      <h2><span>Agenda des échéances</span><button class="out" style="margin:0" onclick="expICS()">Exporter .ics</button></h2>
+      <div class="g3"><input id="s-t" placeholder="Libellé"><input type="date" id="s-d"><input type="number" id="s-a" placeholder="Montant F"></div>
+      <button class="btn" onclick="addSch()">Ajouter</button>
+      <div id="sch-list" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="t-plu" class="tab">
+    <div class="card">
+      <h2><span>Archivage fin de mois & Sauvegarde chiffrée</span></h2>
+      <p class="small">Archivage automatique le dernier jour du mois (28, 29, 30 ou 31).</p>
+      <button class="btn" onclick="archiveNow()">Clôturer et archiver ce mois maintenant</button>
+      <div style="margin-top:10px"><label class="small">Mot de passe sauvegarde chiffrée</label><input type="password" id="pwd" placeholder="Mot de passe"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="out" onclick="expBackup()">Exporter sauvegarde chiffrée</button>
+        <button class="out" onclick="document.getElementById('impf').click()">Importer sauvegarde</button>
+        <input type="file" id="impf" accept=".json" style="display:none" onchange="impBackup(event)">
+      </div>
+      <button class="out" style="border-color:#EF4444;color:#FCA5A5" onclick="reset2027()">Remise à zéro des tests (1er janv. 2027)</button>
+      <div id="arch-list" style="margin-top:10px"></div>
+    </div>
+  </section>
+</main>
+<nav>
+  <button class="active" onclick="tab('acc',this)">🏠 Accueil</button>
+  <button onclick="tab('bud',this)">📊 Budget</button>
+  <button onclick="tab('epa',this)">💰 Épargne</button>
+  <button onclick="tab('age',this)">📅 Agenda</button>
+  <button onclick="tab('plu',this)">🛡️ Plus</button>
+</nav>
+<script>
+const K="athena_pc_v2";
+const B0=[
+["Foyer","Dépenses journalières",150000,130000,"c"],["Foyer","Lait et chocolat",15000,15000,"c"],["Foyer","Gaz cuisine",8000,8000,"c"],["Foyer","Salaire bonne",40000,40000,"c"],
+["Charges fixes","Courant",70000,55000,"c"],["Charges fixes","Eau",35000,30000,"c"],["Charges fixes","Wifi",14900,14900,"c"],["Charges fixes","Crédit téléphonique",15000,10000,"c"],
+["Enfants","Mensualités",80000,80000,"c"],["Enfants","Répétitrice",50000,50000,"c"],["Solidarité","Argent de poche mère",25000,25000,"c"],["Solidarité","Aumônes",50000,50000,"c"],
+["Loisirs","Soirée en famille",40000,25000,"c"],["Mobilité","Transport",20000,20000,"c"],["Animaux","Nourriture moutons",50000,45000,"c"],["Animaux","Nourriture chien",20000,20000,"c"],
+["Sécurité","Fonds maladies et urgences",75000,75000,"o"],["Patrimoine","FCP enfants",46800,46800,"o"],["Patrimoine/risque","Épargne business",91000,91000,"o"],["Projet futur","Épargne éducation enfants",90000,90000,"o"]
+].map((x,i)=>({id:"b"+i,cat:x[0],name:x[1],ini:x[2],pil:x[3],t:x[4]}));
+
+let S=JSON.parse(localStorage.getItem(K)||"null")||{
+m:"2027-01",light:false,pilot:false,prov:false,
+accs:[
+{id:"a1",n:"Compte Bancaire",ini:0,sav:false},{id:"a2",n:"Wave",ini:0,sav:false},{id:"a3",n:"Orange Money",ini:0,sav:false},{id:"a4",n:"Caisse Foyer",ini:0,sav:false},
+{id:"a5",n:"Épargne Urgences",ini:0,sav:true},{id:"a6",n:"Fonds Éducation",ini:0,sav:true},{id:"a7",n:"FCP Enfants",ini:0,sav:true},{id:"a8",n:"Fonds Business",ini:0,sav:true}
+],
+inc:[],exp:[],tr:[],sch:[{id:"s1",t:"Mensualités scolaires",d:"2027-01-05",a:80000,ok:false}],arch:[]
+};
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+function fmt(n){return Math.round(Number(n)||0).toLocaleString("fr-FR")+" F"}
+function dim(ym){const p=ym.split("-");return new Date(+p[0],+p[1],0).getDate()}
+function bal(id){
+const a=S.accs.find(x=>x.id===id);let v=a?+a.ini:0;
+S.inc.filter(x=>x.acc===id).forEach(x=>v+=+x.a);
+S.exp.filter(x=>x.acc===id).forEach(x=>v-=(+x.a+(+x.f||0)));
+S.tr.forEach(x=>{if(x.from===id)v-=(+x.a+(+x.f||0));if(x.to===id)v+=+x.a});
+return v;
+}
+function metrics(ym){
+const inc=S.inc.filter(x=>x.d.startsWith(ym)).reduce((s,x)=>s+ +x.a,0);
+const ex=S.exp.filter(x=>x.d.startsWith(ym)),tr=S.tr.filter(x=>x.d.startsWith(ym));
+const exp=ex.reduce((s,x)=>s+ +x.a,0),fee=ex.reduce((s,x)=>s+(+x.f||0),0)+tr.reduce((s,x)=>s+(+x.f||0),0);
+const sav=tr.filter(x=>x.g).reduce((s,x)=>s+ +x.a,0);
+const bc=B0.filter(x=>x.t==="c").reduce((s,x)=>s+(S.pilot?x.pil:x.ini),0)+(S.prov?150000:0);
+const bo=B0.filter(x=>x.t==="o").reduce((s,x)=>s+x.ini,0);
+return {inc,exp,fee,sav,bc,bo,tot:bc+bo};
+}
+function checkAutoArchive(){
+const today=new Date().toISOString().slice(0,10);
+const ms=new Set([S.m,...S.exp.map(x=>x.d.slice(0,7))]);
+ms.forEach(ym=>{
+const end=ym+"-"+String(dim(ym)).padStart(2,"0");
+if(today>=end&&!S.arch.some(a=>a.m===ym))S.arch.unshift({m:ym,at:today,sum:metrics(ym)});
+});save();
+}
+function render(){
+document.body.classList.toggle("light",S.light);
+const ms=["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06","2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"];
+document.getElementById("msel").innerHTML=ms.map(x=>`<option ${x===S.m?"selected":""}>${x}</option>`).join("");
+document.getElementById("e-c").innerHTML=B0.filter(x=>x.t==="c").map(x=>`<option value="${x.id}">${x.name} (${x.cat})</option>`).join("");
+const ao=S.accs.map(a=>`<option value="${a.id}">${a.n}</option>`).join("");
+["e-acc","i-acc","tr-1","tr-2"].forEach(i=>{const el=document.getElementById(i),c=el.value;el.innerHTML=ao;if(c)el.value=c});
+if(!document.getElementById("e-d").value)document.getElementById("e-d").value=S.m+"-01";
+if(!document.getElementById("i-d").value)document.getElementById("i-d").value=S.m+"-01";
+if(!document.getElementById("s-d").value)document.getElementById("s-d").value=S.m+"-15";
+
+const m=metrics(S.m),rc=Math.max(0,m.bc-m.exp-m.fee),d=dim(S.m);
+document.getElementById("lbl-m").textContent=S.m;
+document.getElementById("sc-badge").textContent=S.pilot?"Scénario Pilote (617 900 F)":"Budget Initial (682 900 F)";
+document.getElementById("k-inc").textContent=fmt(m.inc);
+document.getElementById("k-exp").textContent=fmt(m.exp+m.fee);
+document.getElementById("k-fee").textContent="Frais Wave/OM : "+fmt(m.fee);
+document.getElementById("k-sav").textContent=fmt(m.sav);
+document.getElementById("k-bc").textContent=fmt(m.bc);
+document.getElementById("k-rc").textContent=fmt(rc);
+document.getElementById("k-pj").textContent=fmt(Math.floor(rc/d))+"/j ("+d+" j)";
+const r=document.getElementById("k-rat");
+if(m.inc<=0){r.textContent="Non calculable";r.className="val warn"}
+else{const p=((m.exp+m.fee)/m.inc)*100;r.textContent=p.toFixed(1)+" %";r.className="val "+(p>80?"danger":p>60?"warn":"ok")}
+document.getElementById("alerts").innerHTML=m.inc<=0?`<div class="alert">Revenu réel non saisi : ratios affichés « Non calculable ». Budget global : <strong>${fmt(m.tot)}/mois</strong> (${fmt(m.tot*12)}/an).</div>`:"";
+document.getElementById("b-pil").textContent=S.pilot?"Revenir au budget initial (682 900 F)":"Activer scénario pilote (617 900 F)";
+document.getElementById("b-prv").textContent="Provisions 150 000 F : "+(S.prov?"ON":"OFF");
+
+let ts=0;
+document.getElementById("acc-dash").innerHTML=S.accs.map(a=>{const b=bal(a.id);if(a.sav)ts+=b;return`<div class="row"><span>${a.n}</span><strong class="${a.sav?'gold':''}">${fmt(b)}</strong></div>`}).join("");
+document.getElementById("tot-sav").textContent="Total épargne : "+fmt(ts);
+document.getElementById("hist-tb").innerHTML=["2027-01","2027-02","2027-03",S.m].filter((v,i,a)=>a.indexOf(v)===i).sort().map(k=>{const x=metrics(k);return`<tr><td>${k}</td><td>${fmt(x.exp+x.fee)}</td><td class="gold">${fmt(x.sav)}</td><td>${S.arch.some(a=>a.m===k)?"Archivé":"En cours"}</td></tr>`}).join("");
+
+document.getElementById("bud-tot").textContent=fmt(m.tot)+"/mois ("+fmt(m.tot*12)+"/an)";
+document.getElementById("bud-list").innerHTML=B0.map(b=>{const c=S.pilot?b.pil:b.ini,sp=S.exp.filter(e=>e.d.startsWith(S.m)&&e.c===b.id).reduce((s,e)=>s+ +e.a,0);return`<div class="row"><span><strong>${b.name}</strong> <span class="small">(${b.cat})</span></span><span>${fmt(sp)} / <strong class="gold">${fmt(c)}</strong></span></div>`}).join("");
+document.getElementById("exp-list").innerHTML=S.exp.filter(e=>e.d.startsWith(S.m)).map(e=>{const b=B0.find(x=>x.id===e.c);return`<div class="row"><span>${e.d} • ${b?b.name:""} ${e.n?"("+e.n+")":""}</span><strong>${fmt(e.a)}</strong></div>`}).join("")||`<p class="small">Aucune dépense sur ${S.m}.</p>`;
+document.getElementById("acc-edit").innerHTML=S.accs.map(a=>`<div class="row"><span>${a.n}</span><input type="number" style="width:130px" value="${a.ini}" onchange="a=S.accs.find(x=>x.id==='${a.id}');a.ini=+this.value||0;save();render()"></div>`).join("");
+document.getElementById("sch-list").innerHTML=S.sch.map(s=>`<div class="row"><span>${s.d} • ${s.t} (${fmt(s.a)})</span><button class="out" style="margin:0" onclick="x=S.sch.find(i=>i.id==='${s.id}');x.ok=true;save();render()">${s.ok?"Payé ✓":"Confirmer"}</button></div>`).join("");
+document.getElementById("arch-list").innerHTML=S.arch.map(a=>`<div class="row"><span>Archive ${a.m} (${a.at})</span><strong>Dépensé : ${fmt(a.sum.exp+a.sum.fee)}</strong></div>`).join("");
+}
+function tab(id,b){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.getElementById("t-"+id).classList.add("active");b.classList.add("active")}
+function addExp(){const d=document.getElementById("e-d").value,c=document.getElementById("e-c").value,a=+document.getElementById("e-a").value,f=+document.getElementById("e-f").value||0,acc=document.getElementById("e-acc").value,n=document.getElementById("e-n").value;if(!d||a<=0)return alert("Montant requis");S.exp.unshift({d,c,a,f,acc,n});document.getElementById("e-a").value="";save();render()}
+function addInc(){const d=document.getElementById("i-d").value,s=document.getElementById("i-s").value,a=+document.getElementById("i-a").value,acc=document.getElementById("i-acc").value;if(!d||a<=0)return alert("Montant requis");S.inc.unshift({d,s,a,acc});document.getElementById("i-a").value="";save();render()}
+function addTr(){const from=document.getElementById("tr-1").value,to=document.getElementById("tr-2").value,a=+document.getElementById("tr-a").value,f=+document.getElementById("tr-f").value||0,g=document.getElementById("tr-g").value;if(from===to||a<=0)return alert("Vérifiez les comptes et le montant");S.tr.unshift({d:S.m+"-05",from,to,a,f,g});document.getElementById("tr-a").value="";save();render()}
+function addSch(){const t=document.getElementById("s-t").value,d=document.getElementById("s-d").value,a=+document.getElementById("s-a").value||0;if(t&&d){S.sch.push({id:"s"+Date.now(),t,d,a,ok:false});save();render()}}
+function archiveNow(){S.arch=S.arch.filter(a=>a.m!==S.m);S.arch.unshift({m:S.m,at:new Date().toISOString().slice(0,10),sum:metrics(S.m)});save();render();alert("Mois "+S.m+" archivé.")}
+function expICS(){const l=["BEGIN:VCALENDAR","VERSION:2.0",...S.sch.map(s=>`BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${s.d.replace(/-/g,"")}\r\nSUMMARY:${s.t} (${fmt(s.a)})\r\nEND:VEVENT`),"END:VCALENDAR"].join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([l]));a.download="Athena_Agenda.ics";a.click()}
+async function expBackup(){const p=document.getElementById("pwd").value;if(!p)return alert("Saisissez un mot de passe");const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)),"AES-GCM",false,["encrypt"]);const c=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify(S))));const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({iv:[...iv],c:[...c]})]));a.download="Athena_Backup.json";a.click()}
+async function impBackup(e){const f=e.target.files[0],p=document.getElementById("pwd").value;if(!f||!p)return alert("Mot de passe requis");try{const j=JSON.parse(await f.text()),k=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p)),"AES-GCM",false,["decrypt"]);const d=await crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(j.iv)},k,new Uint8Array(j.c));S=JSON.parse(new TextDecoder().decode(d));save();render();alert("Sauvegarde restaurée")}catch{alert("Mot de passe incorrect")}}
+function reset2027(){if(confirm("Effacer les tests pour démarrer au 1er janvier 2027 ?")){S.inc=[];S.exp=[];S.tr=[];S.arch=[];S.m="2027-01";save();render()}}
+checkAutoArchive();render();
+</script>
+</body>
+</html>
