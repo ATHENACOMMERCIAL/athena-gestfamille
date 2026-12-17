@@ -2,25 +2,30 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B162C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Athena_GestFamille">
+<link rel="manifest" href="./manifest.webmanifest">
 <title>Athena_GestFamille</title>
 <style>
 :root{--bg:#081122;--card:#132546;--card2:#192F57;--b:rgba(212,175,55,.3);--g:#D4AF37;--t:#F8FAFC;--m:#9FB0CC;--ok:#22C55E;--w:#F59E0B;--d:#EF4444}
 body.light{--bg:#F3F5F9;--card:#FFF;--card2:#F8FAFC;--b:rgba(11,22,44,.15);--g:#A67C00;--t:#0B162C;--m:#52627C}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:76px}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);padding-bottom:78px}
 header{background:#0B162C;color:#F8FAFC;padding:12px 16px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
 main{max-width:860px;margin:auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
-h2{margin:0 0 10px;font-size:15px;color:var(--g);display:flex;justify-content:space-between;align-items:center}
+h2{margin:0 0 10px;font-size:15px;color:var(--g);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .kpi{background:var(--card2);border:1px solid var(--b);border-radius:10px;padding:10px}
 .lbl{font-size:11px;color:var(--m)}.val{font-size:16px;font-weight:700;margin-top:3px}
 .gold{color:var(--g)}.ok{color:var(--ok)}.warn{color:var(--w)}.danger{color:var(--d)}
+.badge{padding:2px 7px;border-radius:99px;font-size:10.5px;border:1px solid var(--b);background:rgba(212,175,55,.14);color:var(--g)}
 .row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b);font-size:13px;gap:8px}
 .row:last-child{border-bottom:none}
 input,select{width:100%;padding:9px;border-radius:8px;border:1px solid var(--b);background:var(--card2);color:var(--t);margin-top:4px}
 button.btn{background:var(--g);color:#0B162C;border:none;border-radius:9px;padding:9px 13px;font-weight:700;cursor:pointer;margin-top:8px}
-button.out{background:transparent;color:var(--g);border:1px solid var(--g);border-radius:9px;padding:8px 11px;font-weight:600;cursor:pointer;margin-top:8px}
+button.out{background:transparent;color:var(--g);border:1px solid var(--g);border-radius:9px;padding:7px 10px;font-weight:600;cursor:pointer;margin-top:8px;font-size:12px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0B162C;border-top:1px solid var(--b);display:grid;grid-template-columns:repeat(5,1fr)}
 nav button{background:none;border:none;color:#9FB0CC;padding:11px 4px;font-size:12px;font-weight:600;cursor:pointer}
 nav button.active{color:#D4AF37}.tab{display:none}.tab.active{display:block}
@@ -31,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;borde
 </head>
 <body>
 <header>
-  <div><strong style="color:#D4AF37">Athena_GestFamille</strong><div class="small" style="color:#CBD5E1">Maîtriser aujourd’hui, sécuriser demain • FCFA (XOF)</div></div>
+  <div><strong style="color:#D4AF37">Athena_GestFamille</strong><div class="small" style="color:#CBD5E1">Maîtriser aujourd’hui, sécuriser demain • FCFA</div></div>
   <div style="display:flex;gap:8px;align-items:center">
     <select id="msel" onchange="S.m=this.value;save();render()" style="width:auto;margin:0;padding:5px"></select>
     <button class="out" style="margin:0" onclick="S.light=!S.light;save();render()">🌓</button>
@@ -44,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;borde
       <h2><span>Synthèse du mois (<span id="lbl-m"></span>)</span><span id="sc-badge" class="small">Budget Initial</span></h2>
       <div class="g2">
         <div class="kpi"><div class="lbl">Revenus nets encaissés</div><div class="val ok" id="k-inc">0 F</div></div>
-        <div class="kpi"><div class="lbl">Dépenses réelles + frais</div><div class="val" id="k-exp">0 F</div><div class="small" id="k-fee">Frais : 0 F</div></div>
+        <div class="kpi"><div class="lbl">Dépenses imputées + frais</div><div class="val" id="k-exp">0 F</div><div class="small" id="k-fee">Imprévus : 0 F • Frais : 0 F</div></div>
         <div class="kpi"><div class="lbl">Épargne versée ce mois</div><div class="val gold" id="k-sav">0 F</div><div class="small">Cible : 302 800 F</div></div>
         <div class="kpi"><div class="lbl">Ratio Charges / Revenus</div><div class="val" id="k-rat">Non calculable</div></div>
       </div>
@@ -54,29 +59,46 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;borde
         <div class="kpi"><div class="lbl">Plafond quotidien</div><div class="val gold" id="k-pj">0 F/j</div></div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="out" onclick="S.pilot=!S.pilot;save();render()" id="b-pil">Activer scénario pilote (617 900 F)</button>
+        <button class="out" onclick="S.pilot=!S.pilot;save();render()" id="b-pil">Activer scénario pilote</button>
         <button class="out" onclick="S.prov=!S.prov;save();render()" id="b-prv">Provisions 150 000 F : OFF</button>
       </div>
     </div>
     <div class="card"><h2><span>Épargne exacte par compte ouvert</span><span class="gold" id="tot-sav">0 F</span></h2><div id="acc-dash"></div></div>
     <div class="card"><h2><span>Dépenses et épargne par mois</span><span class="small">Clôture : dernier jour du mois</span></h2><table><thead><tr><th>Mois</th><th>Dépensé</th><th>Épargné</th><th>Archive</th></tr></thead><tbody id="hist-tb"></tbody></table></div>
   </section>
-
   <section id="t-bud" class="tab">
     <div class="card">
-      <h2><span>Saisir une dépense</span></h2>
+      <h2><span>Enregistrer une dépense, un imprévu ou une avance</span></h2>
       <div class="g2">
-        <div><label class="small">Date</label><input type="date" id="e-d"></div>
-        <div><label class="small">Poste (20 lignes)</label><select id="e-c"></select></div>
+        <div>
+          <label class="small">Nature du mouvement</label>
+          <select id="e-kind" onchange="toggleExpKind()">
+            <option value="normal">Dépense courante sur poste</option>
+            <option value="imprevu">Imprévu (hors postes programmés)</option>
+            <option value="avance">Avance sur poste (mois futur)</option>
+          </select>
+        </div>
+        <div id="wrap-cat"><label class="small">Poste budgétaire</label><select id="e-c"></select></div>
+        <div><label class="small">Date réelle de paiement</label><input type="date" id="e-d"></div>
+        <div id="wrap-imp" style="display:none"><label class="small">Mois d’imputation de l’avance</label><select id="e-imp"></select></div>
         <div><label class="small">Montant (FCFA)</label><input type="number" id="e-a" placeholder="5000"></div>
         <div><label class="small">Frais Wave / OM / Banque</label><input type="number" id="e-f" value="0"></div>
-        <div><label class="small">Compte</label><select id="e-acc"></select></div>
-        <div><label class="small">Note / Bénéficiaire</label><input type="text" id="e-n" placeholder="Ex: Marché"></div>
+        <div><label class="small">Compte débité</label><select id="e-acc"></select></div>
+        <div><label class="small">Motif / Bénéficiaire</label><input type="text" id="e-n" placeholder="Ex: Réparation, Avance..."></div>
       </div>
-      <button class="btn" onclick="addExp()">Enregistrer la dépense</button>
+      <button class="btn" onclick="addExp()">Enregistrer le mouvement</button>
     </div>
-    <div class="card"><h2><span>Les 20 postes du budget</span><span class="gold" id="bud-tot">985 700 F/mois</span></h2><div id="bud-list"></div></div>
-    <div class="card"><h2><span>Dépenses du mois</span></h2><div id="exp-list"></div></div>
+    <div class="card">
+      <h2><span>Postes budgétaires (modifiables)</span><span class="gold" id="bud-tot">985 700 F/mois</span></h2>
+      <div id="bud-list"></div>
+      <div class="g3" style="margin-top:10px;border-top:1px solid var(--b);padding-top:10px">
+        <input id="nb-cat" placeholder="Catégorie (ex: Santé)">
+        <input id="nb-name" placeholder="Nom du nouveau poste">
+        <input type="number" id="nb-amt" placeholder="Montant mensuel F">
+      </div>
+      <button class="out" onclick="addBudgetLine()">+ Ajouter ce poste au budget</button>
+    </div>
+    <div class="card"><h2><span>Journal des dépenses, imprévus et avances (<span id="lbl-exp-m"></span>)</span></h2><div id="exp-list"></div></div>
   </section>
 
   <section id="t-epa" class="tab">
@@ -138,8 +160,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px;borde
   <button onclick="tab('plu',this)">🛡️ Plus</button>
 </nav>
 <script>
-const K="athena_pc_v2";
-const B0=[
+const K="athena_pc_v3";
+const DEFAULT_B=[
 ["Foyer","Dépenses journalières",150000,130000,"c"],["Foyer","Lait et chocolat",15000,15000,"c"],["Foyer","Gaz cuisine",8000,8000,"c"],["Foyer","Salaire bonne",40000,40000,"c"],
 ["Charges fixes","Courant",70000,55000,"c"],["Charges fixes","Eau",35000,30000,"c"],["Charges fixes","Wifi",14900,14900,"c"],["Charges fixes","Crédit téléphonique",15000,10000,"c"],
 ["Enfants","Mensualités",80000,80000,"c"],["Enfants","Répétitrice",50000,50000,"c"],["Solidarité","Argent de poche mère",25000,25000,"c"],["Solidarité","Aumônes",50000,50000,"c"],
@@ -149,15 +171,19 @@ const B0=[
 
 let S=JSON.parse(localStorage.getItem(K)||"null")||{
 m:"2027-01",light:false,pilot:false,prov:false,
+bud:JSON.parse(JSON.stringify(DEFAULT_B)),
 accs:[
 {id:"a1",n:"Compte Bancaire",ini:0,sav:false},{id:"a2",n:"Wave",ini:0,sav:false},{id:"a3",n:"Orange Money",ini:0,sav:false},{id:"a4",n:"Caisse Foyer",ini:0,sav:false},
 {id:"a5",n:"Épargne Urgences",ini:0,sav:true},{id:"a6",n:"Fonds Éducation",ini:0,sav:true},{id:"a7",n:"FCP Enfants",ini:0,sav:true},{id:"a8",n:"Fonds Business",ini:0,sav:true}
 ],
 inc:[],exp:[],tr:[],sch:[{id:"s1",t:"Mensualités scolaires",d:"2027-01-05",a:80000,ok:false}],arch:[]
 };
+if(!S.bud)S.bud=JSON.parse(JSON.stringify(DEFAULT_B));
 function save(){localStorage.setItem(K,JSON.stringify(S))}
 function fmt(n){return Math.round(Number(n)||0).toLocaleString("fr-FR")+" F"}
 function dim(ym){const p=ym.split("-");return new Date(+p[0],+p[1],0).getDate()}
+function impMonth(e){return e.imp||e.d.slice(0,7)}
+
 function bal(id){
 const a=S.accs.find(x=>x.id===id);let v=a?+a.ini:0;
 S.inc.filter(x=>x.acc===id).forEach(x=>v+=+x.a);
@@ -165,15 +191,20 @@ S.exp.filter(x=>x.acc===id).forEach(x=>v-=(+x.a+(+x.f||0)));
 S.tr.forEach(x=>{if(x.from===id)v-=(+x.a+(+x.f||0));if(x.to===id)v+=+x.a});
 return v;
 }
+
 function metrics(ym){
 const inc=S.inc.filter(x=>x.d.startsWith(ym)).reduce((s,x)=>s+ +x.a,0);
-const ex=S.exp.filter(x=>x.d.startsWith(ym)),tr=S.tr.filter(x=>x.d.startsWith(ym));
-const exp=ex.reduce((s,x)=>s+ +x.a,0),fee=ex.reduce((s,x)=>s+(+x.f||0),0)+tr.reduce((s,x)=>s+(+x.f||0),0);
+const exImp=S.exp.filter(x=>impMonth(x)===ym);
+const exPaid=S.exp.filter(x=>x.d.startsWith(ym)),tr=S.tr.filter(x=>x.d.startsWith(ym));
+const exp=exImp.reduce((s,x)=>s+ +x.a,0);
+const impv=exImp.filter(x=>x.k==="imprevu").reduce((s,x)=>s+ +x.a,0);
+const fee=exPaid.reduce((s,x)=>s+(+x.f||0),0)+tr.reduce((s,x)=>s+(+x.f||0),0);
 const sav=tr.filter(x=>x.g).reduce((s,x)=>s+ +x.a,0);
-const bc=B0.filter(x=>x.t==="c").reduce((s,x)=>s+(S.pilot?x.pil:x.ini),0)+(S.prov?150000:0);
-const bo=B0.filter(x=>x.t==="o").reduce((s,x)=>s+x.ini,0);
-return {inc,exp,fee,sav,bc,bo,tot:bc+bo};
+const bc=S.bud.filter(x=>x.t==="c").reduce((s,x)=>s+(S.pilot?x.pil:x.ini),0)+(S.prov?150000:0);
+const bo=S.bud.filter(x=>x.t==="o").reduce((s,x)=>s+x.ini,0);
+return {inc,exp,impv,fee,sav,bc,bo,tot:bc+bo};
 }
+
 function checkAutoArchive(){
 const today=new Date().toISOString().slice(0,10);
 const ms=new Set([S.m,...S.exp.map(x=>x.d.slice(0,7))]);
@@ -182,11 +213,19 @@ const end=ym+"-"+String(dim(ym)).padStart(2,"0");
 if(today>=end&&!S.arch.some(a=>a.m===ym))S.arch.unshift({m:ym,at:today,sum:metrics(ym)});
 });save();
 }
+
+function toggleExpKind(){
+const k=document.getElementById("e-kind").value;
+document.getElementById("wrap-cat").style.display=k==="imprevu"?"none":"block";
+document.getElementById("wrap-imp").style.display=k==="avance"?"block":"none";
+}
+
 function render(){
 document.body.classList.toggle("light",S.light);
 const ms=["2027-01","2027-02","2027-03","2027-04","2027-05","2027-06","2027-07","2027-08","2027-09","2027-10","2027-11","2027-12"];
 document.getElementById("msel").innerHTML=ms.map(x=>`<option ${x===S.m?"selected":""}>${x}</option>`).join("");
-document.getElementById("e-c").innerHTML=B0.filter(x=>x.t==="c").map(x=>`<option value="${x.id}">${x.name} (${x.cat})</option>`).join("");
+document.getElementById("e-imp").innerHTML=ms.map(x=>`<option ${x===S.m?"selected":""}>${x}</option>`).join("");
+document.getElementById("e-c").innerHTML=S.bud.filter(x=>x.t==="c").map(x=>`<option value="${x.id}">${x.name} (${x.cat})</option>`).join("");
 const ao=S.accs.map(a=>`<option value="${a.id}">${a.n}</option>`).join("");
 ["e-acc","i-acc","tr-1","tr-2"].forEach(i=>{const el=document.getElementById(i),c=el.value;el.innerHTML=ao;if(c)el.value=c});
 if(!document.getElementById("e-d").value)document.getElementById("e-d").value=S.m+"-01";
@@ -195,10 +234,11 @@ if(!document.getElementById("s-d").value)document.getElementById("s-d").value=S.
 
 const m=metrics(S.m),rc=Math.max(0,m.bc-m.exp-m.fee),d=dim(S.m);
 document.getElementById("lbl-m").textContent=S.m;
-document.getElementById("sc-badge").textContent=S.pilot?"Scénario Pilote (617 900 F)":"Budget Initial (682 900 F)";
+document.getElementById("lbl-exp-m").textContent=S.m;
+document.getElementById("sc-badge").textContent=S.pilot?"Scénario Pilote":"Budget Modulable";
 document.getElementById("k-inc").textContent=fmt(m.inc);
 document.getElementById("k-exp").textContent=fmt(m.exp+m.fee);
-document.getElementById("k-fee").textContent="Frais Wave/OM : "+fmt(m.fee);
+document.getElementById("k-fee").textContent="Imprévus : "+fmt(m.impv)+" • Frais : "+fmt(m.fee);
 document.getElementById("k-sav").textContent=fmt(m.sav);
 document.getElementById("k-bc").textContent=fmt(m.bc);
 document.getElementById("k-rc").textContent=fmt(rc);
@@ -207,23 +247,63 @@ const r=document.getElementById("k-rat");
 if(m.inc<=0){r.textContent="Non calculable";r.className="val warn"}
 else{const p=((m.exp+m.fee)/m.inc)*100;r.textContent=p.toFixed(1)+" %";r.className="val "+(p>80?"danger":p>60?"warn":"ok")}
 document.getElementById("alerts").innerHTML=m.inc<=0?`<div class="alert">Revenu réel non saisi : ratios affichés « Non calculable ». Budget global : <strong>${fmt(m.tot)}/mois</strong> (${fmt(m.tot*12)}/an).</div>`:"";
-document.getElementById("b-pil").textContent=S.pilot?"Revenir au budget initial (682 900 F)":"Activer scénario pilote (617 900 F)";
+document.getElementById("b-pil").textContent=S.pilot?"Revenir aux plafonds initiaux":"Activer scénario pilote";
 document.getElementById("b-prv").textContent="Provisions 150 000 F : "+(S.prov?"ON":"OFF");
 
 let ts=0;
 document.getElementById("acc-dash").innerHTML=S.accs.map(a=>{const b=bal(a.id);if(a.sav)ts+=b;return`<div class="row"><span>${a.n}</span><strong class="${a.sav?'gold':''}">${fmt(b)}</strong></div>`}).join("");
 document.getElementById("tot-sav").textContent="Total épargne : "+fmt(ts);
-document.getElementById("hist-tb").innerHTML=["2027-01","2027-02","2027-03",S.m].filter((v,i,a)=>a.indexOf(v)===i).sort().map(k=>{const x=metrics(k);return`<tr><td>${k}</td><td>${fmt(x.exp+x.fee)}</td><td class="gold">${fmt(x.sav)}</td><td>${S.arch.some(a=>a.m===k)?"Archivé":"En cours"}</td></tr>`}).join("");
+document.getElementById("hist-tb").innerHTML=ms.slice(0,4).map(k=>{const x=metrics(k);return`<tr><td>${k}</td><td>${fmt(x.exp+x.fee)}</td><td class="gold">${fmt(x.sav)}</td><td>${S.arch.some(a=>a.m===k)?"Archivé":"En cours"}</td></tr>`}).join("");
 
 document.getElementById("bud-tot").textContent=fmt(m.tot)+"/mois ("+fmt(m.tot*12)+"/an)";
-document.getElementById("bud-list").innerHTML=B0.map(b=>{const c=S.pilot?b.pil:b.ini,sp=S.exp.filter(e=>e.d.startsWith(S.m)&&e.c===b.id).reduce((s,e)=>s+ +e.a,0);return`<div class="row"><span><strong>${b.name}</strong> <span class="small">(${b.cat})</span></span><span>${fmt(sp)} / <strong class="gold">${fmt(c)}</strong></span></div>`}).join("");
-document.getElementById("exp-list").innerHTML=S.exp.filter(e=>e.d.startsWith(S.m)).map(e=>{const b=B0.find(x=>x.id===e.c);return`<div class="row"><span>${e.d} • ${b?b.name:""} ${e.n?"("+e.n+")":""}</span><strong>${fmt(e.a)}</strong></div>`}).join("")||`<p class="small">Aucune dépense sur ${S.m}.</p>`;
+document.getElementById("bud-list").innerHTML=S.bud.map(b=>{
+const c=S.pilot?b.pil:b.ini;
+const sp=S.exp.filter(e=>impMonth(e)===S.m&&e.c===b.id&&e.k!=="imprevu").reduce((s,e)=>s+ +e.a,0);
+return`<div class="row"><div><strong>${b.name}</strong> <span class="small">(${b.cat})</span></div><div style="display:flex;align-items:center;gap:6px"><span>${fmt(sp)} / <strong class="gold">${fmt(c)}</strong></span><button class="out" style="margin:0;padding:3px 7px" onclick="editLine('${b.id}')">Modifier</button></div></div>`;
+}).join("");
+
+const listExp=S.exp.filter(e=>e.d.startsWith(S.m)||impMonth(e)===S.m);
+document.getElementById("exp-list").innerHTML=listExp.map(e=>{
+const b=S.bud.find(x=>x.id===e.c);
+const tag=e.k==="imprevu"?`<span class="badge" style="color:#F59E0B">Imprévu</span>`:e.k==="avance"?`<span class="badge">Avance → ${e.imp}</span>`:"";
+const label=e.k==="imprevu"?"Dépense imprévue":(b?b.name:"Poste");
+return`<div class="row"><div>${tag} <strong>${label}</strong> ${e.n?"— "+e.n:""}<div class="small">Payé le ${e.d}${e.f>0?" • Frais : "+fmt(e.f):""}</div></div><div style="display:flex;align-items:center;gap:6px"><strong>${fmt(e.a)}</strong><button class="out" style="margin:0;padding:2px 6px;border-color:#EF4444;color:#FCA5A5" onclick="delExp('${e.id}')">✕</button></div></div>`;
+}).join("")||`<p class="small">Aucun mouvement enregistré sur ${S.m}.</p>`;
+
 document.getElementById("acc-edit").innerHTML=S.accs.map(a=>`<div class="row"><span>${a.n}</span><input type="number" style="width:130px" value="${a.ini}" onchange="a=S.accs.find(x=>x.id==='${a.id}');a.ini=+this.value||0;save();render()"></div>`).join("");
 document.getElementById("sch-list").innerHTML=S.sch.map(s=>`<div class="row"><span>${s.d} • ${s.t} (${fmt(s.a)})</span><button class="out" style="margin:0" onclick="x=S.sch.find(i=>i.id==='${s.id}');x.ok=true;save();render()">${s.ok?"Payé ✓":"Confirmer"}</button></div>`).join("");
 document.getElementById("arch-list").innerHTML=S.arch.map(a=>`<div class="row"><span>Archive ${a.m} (${a.at})</span><strong>Dépensé : ${fmt(a.sum.exp+a.sum.fee)}</strong></div>`).join("");
 }
+
+function editLine(id){
+const b=S.bud.find(x=>x.id===id);if(!b)return;
+const nv=prompt("Nouveau plafond mensuel (FCFA) pour « "+b.name+" » :",b.ini);
+if(nv===null)return;const num=Math.round(Number(nv));
+if(isNaN(num)||num<0)return alert("Montant invalide.");
+b.ini=num;if(!S.pilot)b.pil=num;save();render();
+}
+function addBudgetLine(){
+const cat=document.getElementById("nb-cat").value.trim()||"Divers";
+const name=document.getElementById("nb-name").value.trim();
+const amt=Math.round(Number(document.getElementById("nb-amt").value));
+if(!name||amt<=0)return alert("Indiquez le nom et le montant du nouveau poste.");
+S.bud.push({id:"b_"+Date.now(),cat,name,ini:amt,pil:amt,t:"c"});
+document.getElementById("nb-cat").value="";document.getElementById("nb-name").value="";document.getElementById("nb-amt").value="";
+save();render();
+}
 function tab(id,b){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.getElementById("t-"+id).classList.add("active");b.classList.add("active")}
-function addExp(){const d=document.getElementById("e-d").value,c=document.getElementById("e-c").value,a=+document.getElementById("e-a").value,f=+document.getElementById("e-f").value||0,acc=document.getElementById("e-acc").value,n=document.getElementById("e-n").value;if(!d||a<=0)return alert("Montant requis");S.exp.unshift({d,c,a,f,acc,n});document.getElementById("e-a").value="";save();render()}
+function addExp(){
+const k=document.getElementById("e-kind").value,d=document.getElementById("e-d").value;
+const c=k==="imprevu"?"imprevu":document.getElementById("e-c").value;
+const imp=k==="avance"?document.getElementById("e-imp").value:d.slice(0,7);
+const a=Math.round(Number(document.getElementById("e-a").value)),f=Math.round(Number(document.getElementById("e-f").value))||0;
+const acc=document.getElementById("e-acc").value,n=document.getElementById("e-n").value.trim();
+if(!d||a<=0)return alert("Saisissez une date et un montant valide.");
+S.exp.unshift({id:"e_"+Date.now(),k,d,c,imp,a,f,acc,n});
+document.getElementById("e-a").value="";document.getElementById("e-f").value="0";document.getElementById("e-n").value="";
+save();render();
+}
+function delExp(id){if(confirm("Supprimer cette écriture ?")){S.exp=S.exp.filter(x=>x.id!==id);save();render()}}
 function addInc(){const d=document.getElementById("i-d").value,s=document.getElementById("i-s").value,a=+document.getElementById("i-a").value,acc=document.getElementById("i-acc").value;if(!d||a<=0)return alert("Montant requis");S.inc.unshift({d,s,a,acc});document.getElementById("i-a").value="";save();render()}
 function addTr(){const from=document.getElementById("tr-1").value,to=document.getElementById("tr-2").value,a=+document.getElementById("tr-a").value,f=+document.getElementById("tr-f").value||0,g=document.getElementById("tr-g").value;if(from===to||a<=0)return alert("Vérifiez les comptes et le montant");S.tr.unshift({d:S.m+"-05",from,to,a,f,g});document.getElementById("tr-a").value="";save();render()}
 function addSch(){const t=document.getElementById("s-t").value,d=document.getElementById("s-d").value,a=+document.getElementById("s-a").value||0;if(t&&d){S.sch.push({id:"s"+Date.now(),t,d,a,ok:false});save();render()}}
